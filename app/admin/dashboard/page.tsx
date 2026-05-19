@@ -94,7 +94,7 @@ export default function DashboardPage() {
         {/* Logo */}
         <div className="p-5 border-b border-white/5">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
               <Zap className="w-4 h-4 text-black" fill="black" />
             </div>
             <div>
@@ -106,7 +106,7 @@ export default function DashboardPage() {
 
         {/* Nav */}
         <nav className="flex-1 p-3 space-y-1">
-          <button className="w-full flex items-center gap-3 px-3 py-2.5 bg-amber-500/10 text-amber-400 rounded-xl text-sm font-body font-500">
+          <button className="w-full flex items-center gap-3 px-3 py-2.5 bg-primary-500/10 text-primary-400 rounded-xl text-sm font-body font-500">
             <Home size={16} /> Home
           </button>
         </nav>
@@ -130,7 +130,7 @@ export default function DashboardPage() {
           <section>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-amber-500/60 text-xs font-body tracking-widest uppercase">Ringkasan</p>
+                <p className="text-primary-500/60 text-xs font-body tracking-widest uppercase">Ringkasan</p>
                 <h2 className="font-display text-2xl font-600 text-white">
                   Hari Ini &mdash; {format(new Date(), 'EEEE, dd MMMM yyyy', { locale: localeId })}
                 </h2>
@@ -141,8 +141,8 @@ export default function DashboardPage() {
               {/* Stat cards */}
               <div className="bg-[#12121a] border border-white/5 rounded-2xl p-5 col-span-1">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center">
-                    <Users className="w-4 h-4 text-amber-400" />
+                  <div className="w-9 h-9 rounded-xl bg-primary-500/10 flex items-center justify-center">
+                    <Users className="w-4 h-4 text-primary-400" />
                   </div>
                   <p className="text-white/50 text-xs font-body">Total Reservasi</p>
                 </div>
@@ -182,7 +182,7 @@ export default function DashboardPage() {
                       className="w-full flex items-center justify-between p-3 bg-[#1a1a28] hover:bg-[#242436] border border-white/5 rounded-xl transition-all text-left group"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 font-body text-xs font-500">
+                        <div className="w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center text-primary-400 font-body text-xs font-500">
                           {r.slot_number}
                         </div>
                         <div>
@@ -190,7 +190,7 @@ export default function DashboardPage() {
                           <p className="text-white/30 text-xs font-body">{r.session_time.slice(0, 5)} WIB</p>
                         </div>
                       </div>
-                      <ChevronRight size={14} className="text-white/20 group-hover:text-amber-400 transition-colors" />
+                      <ChevronRight size={14} className="text-white/20 group-hover:text-primary-400 transition-colors" />
                     </button>
                   ))}
                 </div>
@@ -204,7 +204,7 @@ export default function DashboardPage() {
               {/* Calendar header */}
               <div className="flex items-center justify-between p-5 border-b border-white/5">
                 <div className="flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-amber-400" />
+                  <Calendar className="w-5 h-5 text-primary-400" />
                   <h3 className="font-display text-xl font-600 text-white">
                     {format(calMonth, 'MMMM yyyy', { locale: localeId })}
                   </h3>
@@ -266,7 +266,7 @@ export default function DashboardPage() {
                       {/* Date number */}
                       <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-body font-500 ${
                         todayDay
-                          ? 'bg-amber-500 text-black'
+                          ? 'bg-primary-500 text-black'
                           : 'text-white/60 group-hover:text-white'
                       }`}>
                         {day.getDate()}
@@ -275,7 +275,7 @@ export default function DashboardPage() {
                       {/* Reservation count badge */}
                       {count > 0 && (
                         <div className="mt-0.5">
-                          <span className="text-[10px] font-body font-500 text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded-full">
+                          <span className="text-[10px] font-body font-500 text-primary-400 bg-primary-500/10 px-1.5 py-0.5 rounded-full">
                             {count}
                           </span>
                         </div>
@@ -297,7 +297,7 @@ export default function DashboardPage() {
             {/* Header */}
             <div className="sticky top-0 bg-[#0d0d15] border-b border-white/5 p-5 flex items-start justify-between">
               <div>
-                <p className="text-amber-500/60 text-xs font-body uppercase tracking-wider mb-1">Detail Hari</p>
+                <p className="text-primary-500/60 text-xs font-body uppercase tracking-wider mb-1">Detail Hari</p>
                 <p className="font-display text-xl font-600 text-white">
                   {detailDateObj && format(detailDateObj, 'EEEE', { locale: localeId })}
                 </p>
@@ -333,7 +333,7 @@ export default function DashboardPage() {
                       href={detail.spreadsheetUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 font-body"
+                      className="text-xs text-primary-400 hover:text-primary-300 flex items-center gap-1 font-body"
                     >
                       <ExternalLink size={12} /> Sheets
                     </a>
@@ -349,7 +349,7 @@ export default function DashboardPage() {
                           className="w-full flex items-center justify-between p-4 bg-[#1a1a28] hover:bg-[#242436] border border-white/5 rounded-xl transition-all text-left group"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 font-body text-sm font-500">
+                            <div className="w-9 h-9 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 font-body text-sm font-500">
                               {r.slot_number}
                             </div>
                             <div>
@@ -357,7 +357,7 @@ export default function DashboardPage() {
                               <p className="text-white/30 text-xs font-body">{r.session_time.slice(0, 5)} WIB</p>
                             </div>
                           </div>
-                          <ChevronRight size={14} className="text-white/20 group-hover:text-amber-400 transition-colors" />
+                          <ChevronRight size={14} className="text-white/20 group-hover:text-primary-400 transition-colors" />
                         </button>
                       ))}
                     </div>
@@ -372,7 +372,7 @@ export default function DashboardPage() {
                       </button>
                       <div className="bg-[#1a1a28] rounded-2xl p-5 space-y-4 border border-white/5">
                         <div className="flex items-center gap-3 pb-3 border-b border-white/5">
-                          <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 font-body text-lg font-600">
+                          <div className="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 font-body text-lg font-600">
                             {selectedReservation.slot_number}
                           </div>
                           <div>

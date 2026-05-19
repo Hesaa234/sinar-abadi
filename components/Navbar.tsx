@@ -17,15 +17,15 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50">
       {/* Backdrop blur bar */}
-      <div className="absolute inset-0 bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-white/5" />
+      <div className="absolute inset-0 bg-[#1fabe1]/80 backdrop-blur-xl border-b border-white/5" />
 
       <div className="relative max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/30 group-hover:shadow-amber-500/50 transition-all">
-            <Zap className="w-4 h-4 text-black" fill="black" />
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center shadow-lg shadow-[0_10px_15px_rgba(31,171,225,0.15)] group-hover:shadow-[0_12px_20px_rgba(31,171,225,0.22)] transition-all">
+            
           </div>
-          <span className="font-display text-xl font-600 text-gold-gradient">Sinar Abadi</span>
+          <span className="font-display text-xl font-600">Sinar Abadi</span>
         </Link>
 
         {/* Desktop Links */}
@@ -36,7 +36,7 @@ export default function Navbar() {
               href={link.href}
               className={`text-sm transition-colors font-body ${
                 pathname === link.href
-                  ? 'text-amber-400'
+                  ? 'text-primary-400'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -49,7 +49,7 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/admin/login"
-            className="px-4 py-1.5 text-sm border border-amber-500/40 text-amber-400 rounded-full hover:bg-amber-500/10 hover:border-amber-400 transition-all font-body"
+            className="px-4 py-1.5 text-sm border border-primary/40 text-primary-400 rounded-full hover:bg-primary/10 hover:border-primary-400 transition-all font-body"
           >
             Login
           </Link>
@@ -80,7 +80,7 @@ export default function Navbar() {
           <Link
             href="/admin/login"
             onClick={() => setOpen(false)}
-            className="block text-amber-400 py-2 text-sm"
+            className="block text-primary-400 py-2 text-sm"
           >
             Login Admin
           </Link>

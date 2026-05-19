@@ -116,16 +116,16 @@ export default function ReservasiPage() {
       <div className="max-w-5xl mx-auto px-4 pt-24 pb-16">
         {/* Header */}
         <div className="mb-10">
-          <p className="text-amber-500/60 text-xs font-body tracking-widest uppercase mb-2">Langkah 1</p>
+          <p className="text-primary/60 text-xs font-body tracking-widest uppercase mb-2">Langkah 1</p>
           <h1 className="font-display text-4xl md:text-5xl font-300 text-white/90">
-            Mau reservasi <span className="text-gold-gradient font-600">kapan?</span>
+            Mau reservasi <span className="text-primary font-600">kapan?</span>
           </h1>
         </div>
 
         {/* Date Picker */}
         <div className="bg-[#12121a] border border-white/5 rounded-2xl p-6 mb-6">
           <div className="flex items-center gap-3 mb-5">
-            <Calendar className="w-5 h-5 text-amber-400" />
+            <Calendar className="w-5 h-5 text-primary-400" />
             <h2 className="font-body text-white/80 font-500">Pilih Tanggal</h2>
           </div>
 
@@ -139,10 +139,10 @@ export default function ReservasiPage() {
                   key={val}
                   onClick={() => setSelectedDate(val)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-body transition-all ${
-                    isSelected
-                      ? 'bg-amber-500 text-black font-500'
-                      : 'bg-[#1a1a28] text-white/50 hover:text-white hover:bg-[#242436] border border-white/5'
-                  }`}
+                      isSelected
+                        ? 'bg-primary text-black font-500'
+                        : 'bg-[#1a1a28] text-white/50 hover:text-white hover:bg-[#242436] border border-white/5'
+                    }`}
                 >
                   {i === 0 ? 'Hari ini' : i === 1 ? 'Besok' : format(d, 'EEE dd/MM', { locale: localeId })}
                 </button>
@@ -155,10 +155,10 @@ export default function ReservasiPage() {
             value={selectedDate}
             min={toDateInput(new Date())}
             onChange={e => setSelectedDate(e.target.value)}
-            className="bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-amber-500/50 transition-colors"
+            className="bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-primary/50 transition-colors"
           />
 
-          <div className="mt-3 flex items-center gap-2 text-amber-400/70">
+          <div className="mt-3 flex items-center gap-2 text-primary-400/70">
             <Clock className="w-4 h-4" />
             <span className="text-sm font-body">{dayName}, {formattedDate}</span>
           </div>
@@ -183,7 +183,7 @@ export default function ReservasiPage() {
         {/* Session Grid */}
         <div className="bg-[#12121a] border border-white/5 rounded-2xl p-6">
           <div className="flex items-center gap-3 mb-5">
-            <Clock className="w-5 h-5 text-amber-400" />
+            <Clock className="w-5 h-5 text-primary-400" />
             <h2 className="font-body text-white/80 font-500">Pilih Sesi</h2>
             <span className="text-xs font-body text-white/30 ml-1">18:00 – 21:00 WIB</span>
           </div>
@@ -211,10 +211,10 @@ export default function ReservasiPage() {
                       h-16 rounded-xl text-xs font-body font-500
                       transition-all duration-150
                       ${isSelected
-                        ? 'seat-selected ring-2 ring-amber-400'
+                        ? 'seat-selected ring-2 ring-primary-400'
                         : isBooked
                           ? 'bg-red-600/80 text-white/60 cursor-not-allowed'
-                          : 'seat-empty hover:border-amber-500/40 hover:text-white'
+                          : 'seat-empty hover:border-primary/40 hover:text-white'
                       }
                     `}
                   >
@@ -240,7 +240,7 @@ export default function ReservasiPage() {
             <div className="flex items-center justify-between p-6 border-b border-white/5">
               <div>
                 <h2 className="font-display text-xl font-600 text-white">Detail Reservasi</h2>
-                <p className="text-xs text-amber-400 font-body mt-0.5">
+                <p className="text-xs text-primary-400 font-body mt-0.5">
                   {dayName}, {formattedDate} · Sesi {selectedSession} WIB
                 </p>
               </div>
@@ -266,7 +266,7 @@ export default function ReservasiPage() {
                         onChange={e => setFormData(p => ({ ...p, [field.key]: e.target.value }))}
                         placeholder={field.placeholder}
                         rows={2}
-                        className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:border-amber-500/50 resize-none transition-colors placeholder-white/20"
+                        className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:border-primary/50 resize-none transition-colors placeholder-white/20"
                       />
                     ) : (
                       <input
@@ -274,7 +274,7 @@ export default function ReservasiPage() {
                         value={formData[field.key as keyof typeof formData]}
                         onChange={e => setFormData(p => ({ ...p, [field.key]: e.target.value }))}
                         placeholder={field.placeholder}
-                        className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:border-amber-500/50 transition-colors placeholder-white/20"
+                        className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:border-primary/50 transition-colors placeholder-white/20"
                       />
                     )}
                   </div>
@@ -290,7 +290,7 @@ export default function ReservasiPage() {
               <button
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-body font-500 text-sm rounded-xl hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 transition-all"
+                className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-primary to-primary-600 text-black font-body font-500 text-sm rounded-xl hover:from-primary-400 hover:to-primary disabled:opacity-50 transition-all"
               >
                 {submitting ? 'Memproses...' : (
                   <>Konfirmasi Reservasi <ChevronRight size={16} /></>
@@ -333,7 +333,7 @@ export default function ReservasiPage() {
 
               <button
                 onClick={() => { setShowSuccess(false); router.push('/') }}
-                className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-body font-500 text-sm rounded-xl hover:from-amber-400 hover:to-amber-500 transition-all"
+                className="w-full py-3 bg-gradient-to-r from-primary to-primary-600 text-black font-body font-500 text-sm rounded-xl hover:from-primary-400 hover:to-primary transition-all"
               >
                 Kembali ke Beranda
               </button>
