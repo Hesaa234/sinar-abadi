@@ -37,10 +37,10 @@ export default function AdminLoginPage() {
     <main className="min-h-screen bg-[#0a0a0f] flex items-center justify-center p-4 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-amber-500/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary-500/5 rounded-full blur-3xl" />
         <div className="absolute inset-0 opacity-[0.02]"
           style={{
-            backgroundImage: 'linear-gradient(rgba(245,158,11,1) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,1) 1px, transparent 1px)',
+            backgroundImage: 'linear-gradient(rgba(31,171,225,1) 1px, transparent 1px), linear-gradient(90deg, rgba(31,171,225,1) 1px, transparent 1px)',
             backgroundSize: '60px 60px'
           }}
         />
@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
       <div className="relative w-full max-w-sm">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mx-auto mb-4 shadow-xl shadow-amber-500/30">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center mx-auto mb-4 shadow-xl shadow-[0_10px_20px_rgba(31,171,225,0.15)]">
             <Zap className="w-7 h-7 text-black" fill="black" />
           </div>
           <h1 className="font-display text-3xl font-600 text-white">Admin Panel</h1>
@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
                   onKeyDown={e => e.key === 'Enter' && handleLogin()}
                   placeholder="Username"
                   autoComplete="username"
-                  className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-amber-500/50 transition-colors placeholder-white/20"
+                  className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-primary/50 transition-colors placeholder-white/20"
                 />
               </div>
             </div>
@@ -88,7 +88,7 @@ export default function AdminLoginPage() {
                   onKeyDown={e => e.key === 'Enter' && handleLogin()}
                   placeholder="Password"
                   autoComplete="current-password"
-                  className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-10 pr-10 py-3 focus:outline-none focus:border-amber-500/50 transition-colors placeholder-white/20"
+                  className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-10 pr-10 py-3 focus:outline-none focus:border-primary/50 transition-colors placeholder-white/20"
                 />
                 <button
                   type="button"
@@ -109,7 +109,7 @@ export default function AdminLoginPage() {
             <button
               onClick={handleLogin}
               disabled={loading}
-              className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-body font-500 text-sm rounded-xl hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 transition-all mt-2"
+              className="w-full py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-black font-body font-500 text-sm rounded-xl hover:from-primary-400 hover:to-primary-500 disabled:opacity-50 transition-all mt-2"
             >
               {loading ? 'Masuk...' : 'Masuk'}
             </button>

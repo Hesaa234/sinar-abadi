@@ -66,7 +66,7 @@ export default function CheckPage() {
       <div className="max-w-3xl mx-auto px-4 pt-24 pb-16">
         {/* Header */}
         <div className="mb-10">
-          <p className="text-amber-500/60 text-xs font-body tracking-widest uppercase mb-2">Cek Status</p>
+          <p className="text-primary/60 text-xs font-body tracking-widest uppercase mb-2">Cek Status</p>
           <h1 className="font-display text-4xl md:text-5xl font-300 text-white/90">
             Sudah <span className="text-gold-gradient font-600">reservasi?</span>
           </h1>
@@ -84,13 +84,13 @@ export default function CheckPage() {
                 onChange={e => { setPhone(e.target.value); setSearchError('') }}
                 onKeyDown={e => e.key === 'Enter' && handleSearch()}
                 placeholder="08xxxxxxxxxx"
-                className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-amber-500/50 transition-colors placeholder-white/20"
+                className="w-full bg-[#1a1a28] border border-white/10 text-white font-body text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-primary/50 transition-colors placeholder-white/20"
               />
             </div>
             <button
               onClick={handleSearch}
               disabled={searching}
-              className="flex items-center gap-2 px-5 py-3 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-black font-body font-500 text-sm rounded-xl transition-all"
+              className="flex items-center gap-2 px-5 py-3 bg-primary-500 hover:bg-primary-400 disabled:opacity-50 text-black font-body font-500 text-sm rounded-xl transition-all"
             >
               {searching ? '...' : <><Search size={16} /> Cek</>}
             </button>
@@ -110,7 +110,7 @@ export default function CheckPage() {
                 <p className="text-white/30 font-body text-xs mb-5">untuk nomor {phone}</p>
                 <Link
                   href="/reservasi"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-body font-500 text-sm rounded-xl transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary-500 hover:bg-primary-400 text-black font-body font-500 text-sm rounded-xl transition-all"
                 >
                   Buat Reservasi <ChevronRight size={16} />
                 </Link>
@@ -118,10 +118,10 @@ export default function CheckPage() {
             ) : (
               <div className="space-y-3">
                 <h2 className="text-white/60 font-body text-sm mb-4">
-                  Ditemukan <span className="text-amber-400 font-500">{results.length}</span> reservasi
+                  Ditemukan <span className="text-primary-400 font-500">{results.length}</span> reservasi
                 </h2>
                 {results.map(r => (
-                  <div key={r.id} className="bg-[#12121a] border border-white/5 hover:border-amber-500/20 rounded-2xl p-5 transition-all">
+                  <div key={r.id} className="bg-[#12121a] border border-white/5 hover:border-primary-500/20 rounded-2xl p-5 transition-all">
                     <div className="flex items-start justify-between mb-3">
                       <div>
                         <p className="text-white font-body font-500 text-sm">{r.name}</p>
@@ -156,7 +156,7 @@ export default function CheckPage() {
         {!hasSearched && (
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <Calendar className="w-4 h-4 text-amber-400" />
+              <Calendar className="w-4 h-4 text-primary-400" />
               <div>
                 <p className="text-white/70 font-body text-sm font-500">Ketersediaan Slot Hari Ini</p>
                 <p className="text-white/30 font-body text-xs">{todayLabel}</p>
@@ -191,7 +191,7 @@ export default function CheckPage() {
                     <div key={session} className="bg-[#12121a] border border-white/5 rounded-xl p-4">
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-2">
-                          <span className="text-amber-400/60 text-xs font-body">{idx + 1}</span>
+                          <span className="text-primary-400/60 text-xs font-body">{idx + 1}</span>
                           <span className="text-white/70 font-body text-sm font-500">{session} WIB</span>
                         </div>
                         <span className="text-xs text-white/30 font-body">{booked}/{SLOTS_PER_SESSION}</span>
@@ -218,7 +218,7 @@ export default function CheckPage() {
             <div className="mt-6 text-center">
               <Link
                 href="/reservasi"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-body font-500 text-sm rounded-xl hover:from-amber-400 hover:to-amber-500 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-black font-body font-500 text-sm rounded-xl hover:from-primary-400 hover:to-primary-500 transition-all"
               >
                 Buat Reservasi <ChevronRight size={16} />
               </Link>

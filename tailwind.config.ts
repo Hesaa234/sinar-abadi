@@ -12,17 +12,21 @@ module.exports = {
         body: ['var(--font-body)', 'sans-serif'],
       },
       colors: {
+        primary: {
+          50:  '#e6f8fc',
+          100: '#bfeef8',
+          200: '#93e1f3',
+          300: '#5fd2ee',
+          400: '#2fc6ea',
+          500: '#1fabe1',
+          600: '#0e7da7',
+          700: '#0c5f81',
+          800: '#09445f',
+          900: '#062b3a',
+          DEFAULT: '#1fabe1',
+        },
         gold: {
-          50:  '#fffbeb',
-          100: '#fef3c7',
-          200: '#fde68a',
-          300: '#fcd34d',
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
-          700: '#b45309',
-          800: '#92400e',
-          900: '#78350f',
+          500: '#ffdb07',
         },
         dark: {
           900: '#0a0a0f',
@@ -40,7 +44,7 @@ module.exports = {
       keyframes: {
         fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
         slideUp: { from: { opacity: '0', transform: 'translateY(30px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
-        glow: { from: { boxShadow: '0 0 20px rgba(245,158,11,0.3)' }, to: { boxShadow: '0 0 40px rgba(245,158,11,0.6)' } },
+        glow: { from: { boxShadow: '0 0 20px rgba(31,171,225,0.18)' }, to: { boxShadow: '0 0 40px rgba(14,125,167,0.28)' } },
       }
     },
   },
