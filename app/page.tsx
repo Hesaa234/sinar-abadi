@@ -12,7 +12,7 @@ export default function HomePage() {
         {/* Background layers */}
         <div className="absolute inset-0">
           {/* Gradient mesh */}
-          <div className="absolute inset-0 bg-[#d3d3d3]" />
+          <div className="absolute inset-0 bg-[#000000]" />
           {/* Gold radial glow */}
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-500/5 rounded-full blur-3xl" />
           <div className="absolute top-1/2 left-1/4 w-[400px] h-[400px] bg-primary-600/8 rounded-full blur-3xl" />
@@ -35,15 +35,10 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16 grid lg:grid-cols-2 gap-16 items-center">
           {/* Text Content */}
           <div className="space-y-8">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary-500/10 border border-primary-500/20 rounded-full text-primary-400 text-xs font-body tracking-wider uppercase">
-              <div className="w-1.5 h-1.5 bg-primary-400 rounded-full animate-pulse" />
-              Terpercaya Sejak 2010
-            </div>
-
+    
             {/* Main title */}
             <div>
-              <h1 className="font-display text-7xl lg:text-8xl font-300 leading-none text-[#000000] mb-2">
+              <h1 className="font-display text-7xl lg:text-8xl font-300 leading-none text-white mb-2">
                 Sinar
               </h1>
               <h1 className="font-display text-7xl lg:text-8xl font-700 leading-none text-gold-gradient">
@@ -84,11 +79,13 @@ export default function HomePage() {
           <div className="relative hidden lg:block">
             <div className="relative w-full aspect-square max-w-lg mx-auto">
               {/* Main card */}
-              <div className="absolute inset-8 rounded-3xl bg-gradient-to-br from-[#1a1a28] to-[#12121a] border border-white/5 shadow-2xl overflow-hidden">
-                {/* Corner decorations */}
-                <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-primary-500/30 rounded-tl-lg" />
-                <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-primary-500/30 rounded-br-lg" />
-              </div>
+              <div className="absolute inset-8 rounded-3xl overflow-hidden shadow-2xl">
+                <img
+                 src="/logo.png"
+                 alt="Sinar Abadi"
+                 className="w-full h-full object-cover"
+                 />
+                </div>
               {/* Floating badges */}
               <div className="absolute top-4 right-4 bg-[#1a1a28] border border-primary-500/20 rounded-2xl px-4 py-3 shadow-xl">
                 <div className="flex items-center gap-2">
