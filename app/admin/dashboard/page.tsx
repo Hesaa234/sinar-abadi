@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { Reservation } from '@/types'
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, isSameMonth, isToday, addMonths, subMonths } from 'date-fns'
 import { id as localeId } from 'date-fns/locale'
+import * as XLSX from 'xlsx'
 import {
   Zap, Home, LogOut, ChevronLeft, ChevronRight, X,
   Calendar, Users, ExternalLink, Clock, Phone, MapPin, User
@@ -26,6 +27,21 @@ export default function DashboardPage() {
   const [todaySummary, setTodaySummary] = useState<DayDetail | null>(null)
   const [todayLoading, setTodayLoading] = useState(false)
   const todayStr = format(new Date(), 'yyyy-MM-dd')
+  const handleDownloadExcel = (reservations: Reservation[], label: string) => {
+  const data = reservations.map((r) => ({
+    'Slot': r.slot_number,
+    'Nama': r.name,
+    'Sesi': r.session_time.slice(0, 5) + ' WIB',
+    'Telepon': r.phone,
+    'Alamat': r.address,
+  }))
+
+  const worksheet = XLSX.utils.json_to_sheet(data)
+  const workbook = XLSX.utils.book_new()
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Reservasi')
+  XLSX.writeFile(workbook, `reservasi-${label}.xlsx`)
+}
+
 
   // Day detail popup
   const [detailDate, setDetailDate] = useState<string | null>(null)
@@ -154,19 +170,17 @@ export default function DashboardPage() {
               {/* Spreadsheet link */}
               <div className="bg-[#12121a] border border-white/5 rounded-2xl p-5 col-span-2 flex items-center justify-between">
                 <div>
-                  <p className="text-white/50 text-xs font-body mb-1">Data Spreadsheet</p>
-                  <p className="text-white/80 text-sm font-body">Lihat semua data reservasi di Google Sheets</p>
+                  <p className="text-white/50 text-xs font-body mb-1">Download Data</p>
+                  <p className="text-white/80 text-sm font-body">Unduh semua data reservasi dalam format Excel</p>
                 </div>
-                {todaySummary?.spreadsheetUrl && (
-                  <a
-                    href={todaySummary.spreadsheetUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-body rounded-xl hover:bg-green-500/20 transition-all shrink-0 ml-4"
-                  >
-                    <ExternalLink size={14} /> Buka Sheets
-                  </a>
-                )}
+                      {todaySummary && todaySummary.reservations.length > 0 && (
+                       <button
+                      onClick={() => handleDownloadExcel(todaySummary.reservations, todayStr)}
+                         className="flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-body rounded-xl hover:bg-blue-500/20 transition-all shrink-0 ml-4"
+                        >
+                       <ExternalLink size={14} /> Download Excel
+                      </button>
+                    )}
               </div>
             </div>
 
@@ -329,14 +343,12 @@ export default function DashboardPage() {
                 <>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-white/50 text-xs font-body">{detail.total} reservasi</span>
-                    <a
-                      href={detail.spreadsheetUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-primary-400 hover:text-primary-300 flex items-center gap-1 font-body"
-                    >
-                      <ExternalLink size={12} /> Sheets
-                    </a>
+                    <button
+                      onClick={() => handleDownloadExcel(detail.reservations, detailDate!)}
+                         className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1 font-body"
+                        >
+                        <ExternalLink size={12} /> Download Excel
+                    </button>
                   </div>
 
                   {/* Reservation list */}

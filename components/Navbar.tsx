@@ -7,7 +7,7 @@ import { Menu, X, Zap } from 'lucide-react'
 const navLinks = [
   { label: 'Beranda', href: '/' },
   { label: 'Reservasi', href: '/reservasi' },
-  { label: 'Contact Us', href: '/#contact' },
+  { label: 'Cek Reservasi', href: '/cek-reservasi' },
 ]
 
 export default function Navbar() {
@@ -22,10 +22,10 @@ export default function Navbar() {
       <div className="relative max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center shadow-lg shadow-[0_10px_15px_rgba(31,171,225,0.15)] group-hover:shadow-[0_12px_20px_rgba(31,171,225,0.22)] transition-all">
-            
-          </div>
-          <span className="font-display text-xl font-600">Sinar Abadi</span>
+        <div className="w-8 h-8 rounded-lg overflow-hidden">
+           <img src="/logo.png" alt="Logo" className="w-full h-full object-cover" />
+        </div>
+          <span className="font-display text-xl font-600 text-black">Sinar Abadi</span>
         </Link>
 
         {/* Desktop Links */}
@@ -36,8 +36,8 @@ export default function Navbar() {
               href={link.href}
               className={`text-sm transition-colors font-body ${
                 pathname === link.href
-                  ? 'text-primary-400'
-                  : 'text-white/60 hover:text-white'
+                ? 'text-black'
+                  : 'text-black/70 hover:text-black'
               }`}
             >
               {link.label}
@@ -49,7 +49,7 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/admin/login"
-            className="px-4 py-1.5 text-sm border border-primary/40 text-primary-400 rounded-full hover:bg-primary/10 hover:border-primary-400 transition-all font-body"
+            className="px-4 py-1.5 text-sm border border-black/40 text-black rounded-full hover:bg-black/10 hover:border-black transition-all font-body"
           >
             Login
           </Link>
